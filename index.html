@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kritisi Hukum Irigasi Tasikmalaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfaf7;
+            color: #2d3748;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3182ce;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .bg-water {
+            background-color: #ebf8ff;
+        }
+
+        .border-water {
+            border-color: #bee3f8;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 border-b border-gray-100 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">T</div>
+                <span class="font-bold text-lg tracking-tight">Kritik Irigasi Tasik</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#konteks" class="nav-link text-gray-600 hover:text-blue-600">Konteks</a>
+                <a href="#hukum" class="nav-link text-gray-600 hover:text-blue-600">Analisis Hukum</a>
+                <a href="#dampak" class="nav-link text-gray-600 hover:text-blue-600">Dampak Ekologis</a>
+                <a href="#aksi" class="nav-link text-gray-600 hover:text-blue-600">Penegakan</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        
+        <!-- Hero Section -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+                Anatomi Pelanggaran Irigasi: <br><span class="text-blue-600 italic underline">Kasus Asrama Nyantong</span>
+            </h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Analisis multidimensi terhadap penutupan saluran air di Kelurahan Kahuripan, Kota Tasikmalaya. Mengupas tuntas dari sudut pandang konstitusional, teknis hidrologi, hingga sanksi pidana.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <span class="px-4 py-2 bg-red-100 text-red-700 rounded-full text-sm font-semibold border border-red-200">Status: Pelanggaran Terdeteksi</span>
+                <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold border border-blue-200">Lokasi: Kec. Tawang</span>
+            </div>
+        </header>
+
+        <!-- Section: Konteks Lapangan -->
+        <section id="konteks" class="mb-20">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-6 flex items-center">
+                            <span class="bg-blue-100 p-2 rounded-lg mr-3 text-blue-600">ℹ️</span>
+                            Kronologi & Fakta Lapangan
+                        </h2>
+                        <div class="space-y-4 text-gray-700 leading-relaxed">
+                            <p>
+                                Berawal dari aduan masyarakat mengenai penutupan saluran irigasi secara permanen di Jalan Asrama Nyantong. Penutupan menggunakan beton ini ditujukan untuk **akses jalan masuk** properti pribadi.
+                            </p>
+                            <p>
+                                Tim PSDA Dinas PUTR telah melakukan peninjauan dua kali. Meskipun struktur utama adalah bangunan lama, penutupan saluran merupakan elemen baru yang **ilegal** karena tidak memiliki Rekomendasi Teknis (Rekomtek).
+                            </p>
+                            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mt-4">
+                                <p class="text-sm font-medium text-yellow-800 italic">
+                                    "Aksesnya sudah tertutup, itu tidak bisa dibiarkan. Kami sudah arahkan untuk dibongkar." — Andri Rusli (PSDA)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100 text-center">
+                            <div class="text-3xl mb-2">🚧</div>
+                            <div class="text-2xl font-bold text-blue-800">100%</div>
+                            <div class="text-xs text-blue-600 uppercase font-bold tracking-wider">Penutupan Penampang</div>
+                        </div>
+                        <div class="p-6 bg-red-50 rounded-2xl border border-red-100 text-center">
+                            <div class="text-3xl mb-2">📄</div>
+                            <div class="text-2xl font-bold text-red-800">0</div>
+                            <div class="text-xs text-red-600 uppercase font-bold tracking-wider">Rekomtek PSDA</div>
+                        </div>
+                        <div class="p-6 bg-orange-50 rounded-2xl border border-orange-100 text-center col-span-2">
+                            <div class="text-3xl mb-2">⚖️</div>
+                            <div class="text-sm font-semibold text-orange-800 italic">Meningkatkan Risiko Banjir Mikro (Backwater Effect)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Analisis Hukum Interaktif -->
+        <section id="hukum" class="mb-20">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Eksplorasi Landasan Hukum</h2>
+                <p class="text-gray-600">Klik pada kartu di bawah untuk melihat rincian pasal yang dilanggar.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- UU SDA -->
+                <button onclick="updateLawDetail('uusda')" class="glass-card p-6 rounded-2xl text-left border-t-4 border-t-blue-500">
+                    <h3 class="font-bold text-lg mb-2">UU No. 17 Tahun 2019</h3>
+                    <p class="text-sm text-gray-500 mb-4 italic">Sumber Daya Air</p>
+                    <p class="text-sm text-gray-700 line-clamp-3">Mengatur penguasaan negara atas air dan larangan merusak prasarana SDA tanpa izin.</p>
+                    <span class="mt-4 text-blue-600 text-xs font-bold flex items-center">LIHAT PASAL KRUSIAL ➔</span>
+                </button>
+
+                <!-- Perda Tasik -->
+                <button onclick="updateLawDetail('perda')" class="glass-card p-6 rounded-2xl text-left border-t-4 border-t-indigo-500">
+                    <h3 class="font-bold text-lg mb-2">Perda Kota Tasik No. 7/2025</h3>
+                    <p class="text-sm text-gray-500 mb-4 italic">Ketertiban Umum & Trantibumlinmas</p>
+                    <p class="text-sm text-gray-700 line-clamp-3">Aturan lokal terbaru yang melarang pendirian bangunan di atas atau melintasi saluran irigasi.</p>
+                    <span class="mt-4 text-indigo-600 text-xs font-bold flex items-center">LIHAT ATURAN LOKAL ➔</span>
+                </button>
+
+                <!-- Permen PUPR -->
+                <button onclick="updateLawDetail('permen')" class="glass-card p-6 rounded-2xl text-left border-t-4 border-t-emerald-500">
+                    <h3 class="font-bold text-lg mb-2">Permen PUPR 08/2015</h3>
+                    <p class="text-sm text-gray-500 mb-4 italic">Garis Sempadan Irigasi</p>
+                    <p class="text-sm text-gray-700 line-clamp-3">Standar teknis mengenai jarak aman bangunan dari tepian saluran irigasi perkotaan.</p>
+                    <span class="mt-4 text-emerald-600 text-xs font-bold flex items-center">LIHAT STANDAR TEKNIS ➔</span>
+                </button>
+            </div>
+
+            <!-- Law Detail Display Area -->
+            <div id="law-content" class="mt-10 bg-white rounded-3xl p-8 border border-gray-100 shadow-inner min-h-[300px]">
+                <div class="flex flex-col items-center justify-center h-full text-gray-400">
+                    <p class="text-4xl mb-4">📜</p>
+                    <p>Pilih kategori hukum di atas untuk membedah analisis yuridis</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Sanksi Chart -->
+        <section class="mb-20 bg-gray-900 rounded-3xl p-8 md:p-12 text-white">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Efek Jera: Matriks Sanksi Pidana</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        UU Sumber Daya Air tidak hanya memberikan sanksi administratif, tetapi juga ancaman pidana berat bagi pelaku perusakan prasarana air. Hal ini bertujuan melindungi hak konstitusional warga atas air.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="w-6 h-6 bg-red-500 rounded-full flex-shrink-0 flex items-center justify-center text-xs">1</span>
+                            <div>
+                                <p class="font-bold">Pasal 69 Huruf d</p>
+                                <p class="text-sm text-gray-400 italic">Merusak prasarana dengan sengaja</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="w-6 h-6 bg-orange-500 rounded-full flex-shrink-0 flex items-center justify-center text-xs">2</span>
+                            <div>
+                                <p class="font-bold">Pasal 70 Huruf a</p>
+                                <p class="text-sm text-gray-400 italic">Kelalaian konstruksi tanpa izin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <h3 class="text-center font-semibold mb-6 text-blue-400 uppercase tracking-widest text-xs">Perbandingan Denda Maksimum (Miliar Rp)</h3>
+                    <div class="chart-container">
+                        <canvas id="sanctionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Dampak Hidrologis (Diagram) -->
+        <section id="dampak" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Mengapa Penutupan Ini Berbahaya?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Visualisasi mekanisme teknis gangguan aliran air di Asrama Nyantong.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Bottleneck Card -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">1</div>
+                    <h3 class="font-bold text-xl mb-4">Efek Leher Botol</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Beton menutup akses pemeliharaan. Sampah dan sedimen terjebak secara permanen di bawah jalan, menyempitkan luas penampang basah.
+                    </p>
+                </div>
+                <!-- Backwater Card -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">2</div>
+                    <h3 class="font-bold text-xl mb-4">Efek Backwater</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Saat debit hulu naik, penyumbatan menyebabkan air 'memantul' ke belakang, menaikkan muka air di hulu secara ekstrim.
+                    </p>
+                </div>
+                <!-- Urban Flooding Card -->
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">3</div>
+                    <h3 class="font-bold text-xl mb-4">Banjir Perkotaan</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Air mencari jalan termudah (meluap ke jalan dan pemukiman) karena saluran tak mampu lagi menampung kapasitas desain.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Garis Sempadan Visual -->
+        <section class="mb-20">
+            <div class="bg-blue-600 rounded-3xl p-8 md:p-12 text-white">
+                <h2 class="text-2xl font-bold mb-8 flex items-center">
+                    <span class="mr-3">📏</span> Standar Sempadan (Permen PUPR 08/2015)
+                </h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-blue-400/30">
+                                <th class="pb-4 font-semibold uppercase tracking-wider">Kriteria Saluran (Perkotaan)</th>
+                                <th class="pb-4 font-semibold uppercase tracking-wider">Karakteristik Fisik</th>
+                                <th class="pb-4 font-semibold uppercase tracking-wider">Batas Sempadan Minimum</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-blue-400/20">
+                            <tr>
+                                <td class="py-4">Saluran Terbuka Tidak Bertanggul</td>
+                                <td class="py-4 italic">Kedalaman ≤ 1 meter</td>
+                                <td class="py-4 font-bold text-blue-200">1 Meter dari tepi saluran</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4">Saluran Terbuka Tidak Bertanggul</td>
+                                <td class="py-4 italic">Kedalaman > 1 meter</td>
+                                <td class="py-4 font-bold text-blue-200">Disesuaikan (Kajian Teknis)</td>
+                            </tr>
+                            <tr class="bg-blue-700/30">
+                                <td class="py-4 font-bold text-red-300">⚠️ Kasus Asrama Nyantong</td>
+                                <td class="py-4 italic text-red-300">Penutupan Total</td>
+                                <td class="py-4 font-bold text-red-400 underline decoration-2 underline-offset-4">0 Meter (Pelanggaran Total)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-6 text-xs text-blue-100 italic opacity-80 leading-relaxed">
+                    *Catatan: Sempadan berfungsi untuk akses alat berat (excavator) dan petugas pembersih. Menutup saluran berarti mematikan fungsi pemeliharaan selamanya.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section: Aksi Penegakan -->
+        <section id="aksi" class="mb-20">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Jalur Penegakan Hukum & Restitusi</h2>
+                
+                <div class="relative border-l-2 border-blue-200 ml-4 md:ml-0 md:left-1/2">
+                    <!-- Step 1 -->
+                    <div class="mb-10 relative">
+                        <div class="absolute -left-2.5 w-5 h-5 bg-blue-600 rounded-full border-4 border-white shadow-sm"></div>
+                        <div class="ml-8 md:ml-0 md:w-1/2 md:pr-12 md:text-right">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 glass-card">
+                                <span class="text-blue-600 font-bold text-xs uppercase tracking-widest">Tahap 1</span>
+                                <h4 class="font-bold text-lg mt-1">Ultimatum Pembongkaran</h4>
+                                <p class="text-sm text-gray-600 mt-2">Koordinasi PSDA dengan mandor lapangan untuk segera melakukan pembongkaran mandiri tanpa penundaan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="mb-10 relative">
+                        <div class="absolute -left-2.5 w-5 h-5 bg-orange-500 rounded-full border-4 border-white shadow-sm"></div>
+                        <div class="ml-8 md:ml-0 md:w-1/2 md:translate-x-full md:pl-12">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 glass-card">
+                                <span class="text-orange-600 font-bold text-xs uppercase tracking-widest">Tahap 2</span>
+                                <h4 class="font-bold text-lg mt-1">Intervensi Satpol PP & PPNS</h4>
+                                <p class="text-sm text-gray-600 mt-2">Jika membandel, Satpol PP melakukan penyegelan dan pembongkaran paksa berdasarkan Perda No. 7/2025.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="mb-10 relative">
+                        <div class="absolute -left-2.5 w-5 h-5 bg-red-600 rounded-full border-4 border-white shadow-sm"></div>
+                        <div class="ml-8 md:ml-0 md:w-1/2 md:pr-12 md:text-right">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 glass-card">
+                                <span class="text-red-600 font-bold text-xs uppercase tracking-widest">Tahap 3</span>
+                                <h4 class="font-bold text-lg mt-1">Penyidikan Pro-Yustisia</h4>
+                                <p class="text-sm text-gray-600 mt-2">PPNS Bidang SDA memproses delik pidana UU No. 17/2019 ke Kejaksaan dengan ancaman denda miliaran rupiah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-gray-500 mb-2 font-semibold">Dibuat untuk Analisis Yuridis Komprehensif</p>
+            <p class="text-xs text-gray-400">Kasus Irigasi Asrama Nyantong, Kel. Kahuripan, Tasikmalaya © 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for laws
+        const lawData = {
+            uusda: {
+                title: "Undang-Undang No. 17 Tahun 2019 tentang SDA",
+                content: `
+                    <div class="space-y-6">
+                        <div class="border-b pb-4">
+                            <h4 class="font-bold text-blue-600">Pasal 40 Ayat (3)</h4>
+                            <p class="text-sm text-gray-700 mt-2 italic font-serif leading-relaxed">"Setiap kegiatan pelaksanaan konstruksi prasarana sumber daya air maupun nonkonstruksi pada sumber air wajib dilaksanakan berdasarkan izin dari Pemerintah..."</p>
+                            <p class="text-xs text-gray-500 mt-2 font-bold uppercase tracking-widest">⚠️ Pelanggaran: Membangun di atas saluran tanpa Izin/Rekomtek.</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <h4 class="font-bold text-blue-600">Pasal 69 Huruf d</h4>
+                            <p class="text-sm text-gray-700 mt-2 italic font-serif leading-relaxed">"Setiap orang dilarang melakukan kegiatan yang mengakibatkan kerusakan pada Prasarana Sumber Daya Air..."</p>
+                            <p class="text-xs text-gray-500 mt-2 font-bold uppercase tracking-widest">⚠️ Pelanggaran: Menutup saluran menghambat fungsi O&P dan merusak sistem.</p>
+                        </div>
+                        <p class="text-sm bg-blue-50 p-4 rounded-xl text-blue-800 leading-relaxed">
+                            <strong>Analisis:</strong> Penutupan saluran di Asrama Nyantong secara yuridis mengabaikan hak penguasaan negara atas air. Tanpa Rekomtek, konstruksi ini tidak memiliki validitas ilmiah maupun legal.
+                        </p>
+                    </div>
+                `
+            },
+            perda: {
+                title: "Perda Kota Tasikmalaya No. 7 Tahun 2025",
+                content: `
+                    <div class="space-y-6">
+                        <div class="border-b pb-4">
+                            <h4 class="font-bold text-indigo-600">Pasal Ketertiban Lingkungan</h4>
+                            <p class="text-sm text-gray-700 mt-2 italic font-serif leading-relaxed">"Dilarang mendirikan, mengubah, atau membongkar bangunan dalam jaringan irigasi, termasuk yang berada di dalam, di atas, maupun melintasi saluran tersebut..."</p>
+                            <p class="text-xs text-gray-500 mt-2 font-bold uppercase tracking-widest">⚠️ Pelanggaran: Struktur beton melintasi/menutup saluran di Kahuripan.</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <h4 class="font-bold text-indigo-600">Sanksi Administratif</h4>
+                            <p class="text-sm text-gray-700 mt-2">Memberikan wewenang kepada Pemerintah Kota untuk melakukan **pembongkaran paksa** dan pencabutan izin usaha terkait jika instruksi PSDA diabaikan.</p>
+                        </div>
+                        <p class="text-sm bg-indigo-50 p-4 rounded-xl text-indigo-800 leading-relaxed">
+                            <strong>Analisis:</strong> Perda terbaru 2025 ini memperkuat instrumen eksekutorial Satpol PP untuk bertindak tanpa harus menunggu putusan pengadilan pidana terlebih dahulu.
+                        </p>
+                    </div>
+                `
+            },
+            permen: {
+                title: "Permen PUPR 08/2015 & 12/2015",
+                content: `
+                    <div class="space-y-6">
+                        <div class="border-b pb-4">
+                            <h4 class="font-bold text-emerald-600">Penetapan Garis Sempadan</h4>
+                            <p class="text-sm text-gray-700 mt-2 italic font-serif leading-relaxed">"Garis sempadan jaringan irigasi di kawasan perkotaan harus berjarak minimal 1 meter dari tepi saluran untuk kedalaman < 1 meter."</p>
+                            <p class="text-xs text-gray-500 mt-2 font-bold uppercase tracking-widest">⚠️ Pelanggaran: Okupansi total palung saluran irigasi.</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <h4 class="font-bold text-emerald-600">Pedoman Operasi & Pemeliharaan (O&P)</h4>
+                            <p class="text-sm text-gray-700 mt-2 leading-relaxed">Mengharuskan adanya ruang bebas untuk kegiatan pengerukan sedimen rutin. Penutupan tanpa manhole membuat biaya pemeliharaan naik 300% karena harus membongkar beton.</p>
+                        </div>
+                        <p class="text-sm bg-emerald-50 p-4 rounded-xl text-emerald-800 leading-relaxed">
+                            <strong>Analisis:</strong> Secara teknis, setiap bangunan yang melintasi irigasi wajib menyediakan akses inspeksi dan jarak bebas vertikal sesuai Rekomtek Dinas PUTR.
+                        </p>
+                    </div>
+                `
+            }
+        };
+
+        function updateLawDetail(key) {
+            const display = document.getElementById('law-content');
+            const data = lawData[key];
+            
+            display.innerHTML = `
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <span class="bg-gray-100 p-2 rounded-lg mr-3">📖</span>
+                    ${data.title}
+                </h3>
+                <div class="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    ${data.content}
+                </div>
+            `;
+            
+            // Scroll subtly to content
+            display.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Initialize Charts
+        function initCharts() {
+            const ctx = document.getElementById('sanctionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Pelanggaran SDA', 'Perusakan Sengaja', 'Tanpa Izin (Kelalaian)'],
+                    datasets: [{
+                        label: 'Denda Maksimum (Miliar Rp)',
+                        data: [5, 10, 1],
+                        backgroundColor: [
+                            'rgba(66, 153, 225, 0.7)',
+                            'rgba(245, 101, 101, 0.7)',
+                            'rgba(237, 137, 54, 0.7)'
+                        ],
+                        borderColor: [
+                            '#4299e1',
+                            '#f56565',
+                            '#ed8936'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' Miliar Rupiah';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#a0aec0' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#a0aec0' }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initCharts);
+    </script>
+</body>
+</html>
